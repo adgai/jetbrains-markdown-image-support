@@ -24,8 +24,8 @@
 
 <idea-plugin>
     <id>com.github.wenzewoo.jetbrains.plugin.jetbrains-markdown-image-support</id>
-    <name>Markdown Image Support</name>
-    <vendor email="wenzewoo@gmail.com" url="https://github.com/wenzewoo">Wenze.Woo</vendor>
+    <name>Markdown Image Support Plus</name>
+    <vendor email="" url="https://codeman.im">codeman</vendor>
 
     <description><![CDATA[
         <h1>Markdown Image Support</h1>
@@ -66,6 +66,14 @@
 ]]></description>
 
     <change-notes><![CDATA[
+
+     <p>1.4.2-SNAPSHOT：2022/03/31</p>
+        <ul>
+            <li>继承自Markdown Image Support, 原插件很久没更新了，所以我自己打个新版本</li>
+            <li>优化了在使用minio连接cloudflare R2 存储时，可以使用自定义的域名，因为不使用自定义域名无法访问图片</li>
+        </ul>
+        <hr/>
+
 
         <p>1.4.1-SNAPSHOT：2022/03/31</p>
         <ul>

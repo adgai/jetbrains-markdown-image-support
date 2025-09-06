@@ -30,7 +30,6 @@ import io.minio.*
 import java.io.BufferedOutputStream
 import java.io.File
 import java.io.FileOutputStream
-import java.lang.IllegalArgumentException
 import java.net.HttpURLConnection
 import java.net.URL
 
@@ -74,7 +73,7 @@ class MISMinIOFileStore : MISAbstractOSSFileStore() {
                     bufferedOutput.write(byteArray)
                 }
             }
-            this.minioClient().putObject(state.minioBucket, fileKey, exchange.absolutePath)
+            this.minioClient().putObject(state.minioBucket, fileKey, exchange.absolutePath, "image/png")
             if (check) {
                 val url = URL(this.previewUrl(fileKey, false))
                 val conn = url.openConnection() as HttpURLConnection
@@ -92,6 +91,12 @@ class MISMinIOFileStore : MISAbstractOSSFileStore() {
 
 
     override fun previewUrl(fileKey: String, styleSuffix: Boolean): String {
-        return this.minioClient().getObjectUrl(state.minioBucket, fileKey)
+        return if (state.minioHost.isNotBlank()) {
+            // 如果你配置了域名（公开访问）
+            "${state.minioHost}/$fileKey"
+        } else {
+            // 否则用 Minio SDK 生成 URL
+            minioClient().getObjectUrl(state.minioBucket, fileKey)
+        }
     }
 }

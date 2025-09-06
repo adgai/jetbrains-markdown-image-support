@@ -84,7 +84,12 @@ class MISMarkdownEditorPasteAction(
         }
     }
 
-    override fun execute(editor: Editor?, dataContext: DataContext?, producer: Producer<Transferable>?) {
+    override fun execute(
+        p0: Editor?,
+        p1: DataContext?,
+        p2: Producer<out Transferable?>?
+    ) {
+        TODO("Not yet implemented")
     }
 }
 

@@ -91,6 +91,7 @@ class MISConfigView : MISConfigurationInterfaceForm(), SearchableConfigurable, C
             this.textMinioEndpoint.text = it.minioEndpoint
             this.comboMinioNewFilenameTemplate.selectedItem = it.minioNewFilenameTemplate
             this.textMinioNewFilenameCustomText.text = it.minioNewFilenameCustomText
+            this.minioHost.text = it.minioHost
 
             // github
             this.checkGitHubEnable.isSelected = it.gitHubEnabled
@@ -436,7 +437,8 @@ class MISConfigView : MISConfigurationInterfaceForm(), SearchableConfigurable, C
                 state.minioSecretKey,
                 state.minioEndpoint,
                 state.minioNewFilenameTemplate,
-                state.minioNewFilenameCustomText
+                state.minioNewFilenameCustomText,
+                state.minioHost
             ),
             arrayOf(
                 this.checkMinioEnable.isSelected,
@@ -445,7 +447,8 @@ class MISConfigView : MISConfigurationInterfaceForm(), SearchableConfigurable, C
                 this.textMinioSecretKey.text,
                 this.textMinioEndpoint.text,
                 this.comboMinioNewFilenameTemplate.selectedItem,
-                this.textMinioNewFilenameCustomText.text
+                this.textMinioNewFilenameCustomText.text,
+                this.minioHost.text,
             )
         )
     }
@@ -526,6 +529,7 @@ class MISConfigView : MISConfigurationInterfaceForm(), SearchableConfigurable, C
             it.minioEndpoint = this.textMinioEndpoint.text.trim()
             it.minioNewFilenameTemplate = this.comboMinioNewFilenameTemplate.selectedItem?.toString()!!.trim()
             it.minioNewFilenameCustomText = this.textMinioNewFilenameCustomText.text.trim()
+            it.minioHost = this.minioHost.text.trim()
 
             //save github
             it.gitHubEnabled = this.checkGitHubEnable.isSelected

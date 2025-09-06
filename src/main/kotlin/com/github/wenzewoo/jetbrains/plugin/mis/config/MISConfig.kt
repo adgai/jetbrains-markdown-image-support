@@ -78,6 +78,7 @@ class MISConfig {
     var minioEndpoint: String = "https://play.min.io:9000"
     var minioNewFilenameTemplate: String = ""
     var minioNewFilenameCustomText: String = ""
+    var minioHost: String = ""
 
 
     var currentUploadTo = Consts.FileStoreLocal

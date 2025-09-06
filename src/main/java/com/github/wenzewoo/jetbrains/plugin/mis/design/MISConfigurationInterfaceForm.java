@@ -89,6 +89,7 @@ public class MISConfigurationInterfaceForm {
     protected JTextField textMinioAccessKey;
     protected JComboBox comboMinioNewFilenameTemplate;
     protected JTextField textMinioNewFilenameCustomText;
+    protected JTextField minioHost;
     protected JButton buttonTestMinio;
 
     // github config

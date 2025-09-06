@@ -24,12 +24,12 @@
 
 plugins {
     java
-    kotlin("jvm") version "1.3.61"
-    id("org.jetbrains.intellij") version "0.4.18"
+    id("org.jetbrains.kotlin.jvm") version "1.9.21"
+    id("org.jetbrains.intellij") version "1.16.1"
 }
 
 group = "com.github.wenzewoo.jetbrains.plugin"
-version = "1.4.1-SNAPSHOT"
+version = "1.4.2-SNAPSHOT"
 
 repositories {
     mavenCentral()
@@ -46,17 +46,36 @@ dependencies {
 
 // See https://github.com/JetBrains/gradle-intellij-plugin/
 intellij {
-    version = "IC-2019.3"
-    updateSinceUntilBuild = false
+    version.set("2024.1.4")
+//    systemProperty("idea.platform.prefix", "macOS-aarch64")
+    type.set("IU") // Target IDE Platform
+    plugins.set(listOf("com.intellij.java","java"))
+    updateSinceUntilBuild.set(false)
 }
-configure<JavaPluginConvention> {
-    sourceCompatibility = JavaVersion.VERSION_1_8
-}
+
+
 tasks {
-    compileKotlin {
-        kotlinOptions.jvmTarget = "1.8"
+    // Set the JVM compatibility versions
+    withType<JavaCompile> {
+        sourceCompatibility = "17"
+        targetCompatibility = "17"
     }
-    compileTestKotlin {
-        kotlinOptions.jvmTarget = "1.8"
+    withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile> {
+        kotlinOptions.jvmTarget = "17"
+    }
+
+    patchPluginXml {
+        sinceBuild.set("233")
+//        untilBuild.set("242.*")
+    }
+
+    signPlugin {
+        certificateChain.set(System.getenv("CERTIFICATE_CHAIN"))
+        privateKey.set(System.getenv("PRIVATE_KEY"))
+        password.set(System.getenv("PRIVATE_KEY_PASSWORD"))
+    }
+
+    publishPlugin {
+        token.set(System.getenv("PUBLISH_TOKEN"))
     }
 }
